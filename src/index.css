@@ -1,0 +1,687 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #0a0a12;
+  color: #f1f5f9;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Dashboard Global Workspace Wrapper */
+.dashboard-layout {
+  margin: 40px auto;
+  padding: 0 60px;
+}
+.title-section h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  position: relative;
+}
+.helper-link {
+  font-size: 13px;
+  color: #3b82f6;
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* FIGMA SPECIFIC HOVER TOOLTIP BALLOON */
+.figma-tooltip {
+  position: absolute;
+  top: 35px;
+  left: 140px;
+  width: 320px;
+  background-color: #ffffff;
+  color: #1e293b;
+  padding: 14px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  z-index: 100;
+}
+.figma-tooltip a {
+  color: #0052fe;
+  text-decoration: underline;
+  font-weight: 600;
+}
+.tooltip-arrow {
+  position: absolute;
+  top: -6px;
+  left: 50px;
+  width: 12px;
+  height: 12px;
+  background-color: #ffffff;
+  transform: rotate(45deg);
+}
+
+/* FIGMA SPECIFIC DISCLAIMER BOX ACCORDION */
+
+.chevron {
+  font-size: 10px;
+  color: #64748b;
+  transition: transform 0.25s ease;
+}
+.chevron.rotated {
+  transform: rotate(-180deg);
+}
+
+/* Transition Logic for Expanding Drawer Content */
+.disclaimer-content-pane {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+}
+.disclaimer-content-pane.open {
+  max-height: 1000px;
+  transition: max-height 0.3s ease-in-out;
+}
+.disclaimer-content-pane ul {
+  margin: 0;
+  padding: 0 20px;
+  list-style-type: disc;
+}
+
+/* Card Workspace Panels Grid */
+.cards-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+@media (min-width: 768px) {
+  .cards-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.panel-card {
+  padding: 24px 32px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+.dark-card {
+  background-color: #171a26;
+  border: 1px solid #1e293b;
+}
+.blue-card {
+  background: linear-gradient(139deg, #2b8dfa 0%, #0d6efd 50%, #0056b3 100%);
+  background-color: #0052fe;
+  color: #ffffff;
+  border: 1px solid #0052fe;
+}
+.panel-card h3 {
+  margin-top: 0;
+  margin-bottom: 0;
+  color: #ffffff;
+}
+.blue-card h3 {
+  color: #ffffff;
+}
+
+.panel-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.panel-table th,
+.panel-table td {
+  padding: 6px 0;
+}
+.panel-table th {
+  text-align: right;
+  color: #cfd5eb;
+  font-weight: 500;
+}
+.blue-card .panel-table th {
+  color: rgba(255, 255, 255, 0.6);
+}
+.panel-table td:first-child,
+.panel-table th:first-child {
+  text-align: left;
+  font-size: 18px;
+}
+.row-label {
+  color: #ffffff !important;
+}
+.panel-table td:not(:first-child) {
+  text-align: right;
+  color: #cfd5eb;
+}
+
+.row-label {
+  color: #94a3b8;
+}
+.blue-card .row-label {
+  color: #ffffff;
+}
+.border-top-row td {
+  padding-top: 16px;
+  font-weight: 600;
+}
+.blue-card .border-top-row td {
+  font-weight: 500;
+}
+
+.realised-footer {
+  font-size: 24px;
+  font-weight: 500;
+  margin-top: 24px;
+  color: #94a3b8;
+}
+.blue-card .realised-footer {
+  color: #ffffff;
+}
+.highlight-val {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-left: 12px;
+}
+.savings-alert {
+  margin-top: 20px;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Crypto Asset Column Decorators */
+.asset-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.crypto-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+.coin-sym {
+  font-weight: 600;
+  color: #ffffff;
+}
+.coin-subtitle {
+  font-size: 12px;
+  color: #64748b;
+}
+.primary-text {
+  color: #ffffff;
+  font-weight: 500;
+}
+.secondary-text {
+  font-size: 12px;
+  color: #475569;
+}
+.font-medium {
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.text-right {
+  text-align: right;
+}
+.text-green {
+  color: #10b981;
+}
+.text-red {
+  color: #ef4444;
+}
+.text-muted {
+  color: #475569;
+}
+.asset-sell-value {
+  font-weight: 500;
+  color: #64748b;
+}
+
+.styled-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: #0052fe;
+  cursor: pointer;
+}
+.pagination-pane {
+  padding: 16px 24px;
+}
+.expand-link {
+  background: none;
+  border: none;
+  color: #3b82f6;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+.expand-link:hover {
+  text-decoration: underline;
+}
+
+/* ----------------------------------------------------------------- */
+
+.disclaimer-container {
+  border: 1px solid #3b82f6;
+  border-radius: 8px;
+  background-color: #0052fe24;
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+.disclaimer-header-bar {
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  background-color: #0052fe00;
+}
+
+.header-title-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff; /* Sharp crisp white header text */
+  letter-spacing: 0.2px;
+}
+
+/* FIGMA IDENTICAL INFO ICON DESIGN */
+.info-icon-svg {
+  width: 18px;
+  height: 18px;
+  color: #3b82f6; /* Matching vibrant blue vector outline */
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* FIGMA IDENTICAL REVERSING CHEVRON LAYER */
+.chevron-svg {
+  width: 12px;
+  height: 12px;
+  color: #64748b; /* Sleek slate coloring */
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: rotate(0deg);
+}
+
+.chevron-svg.rotated {
+  transform: rotate(-180deg); /* Smooth native CSS inversion */
+}
+
+/* INTERACTIVE OPENING COMPARTMENT WITH SLICK ANIMATION OVERLAYS */
+.disclaimer-content-pane {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.disclaimer-content-pane.open {
+  max-height: 500px; /* Expands comfortably dynamically */
+}
+
+.disclaimer-content-inner {
+  padding: 0px 20px 20px 20px; /* Removes top padding to match Figma structure spacing */
+}
+
+/* CUSTOM ACCORDION BULLET LIST STYLING */
+.disclaimer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.disclaimer-list li {
+  position: relative;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #ffffff; /* Calibrated readability text shade */
+}
+
+.disclaimer-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Bolding for special parameters inside the drawer items */
+.disclaimer-list li strong {
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+/* App Structural Navigation */
+.app-header {
+  background-color: #171a26;
+
+  border-bottom: 1px solid #1e293b;
+  padding: 0 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* BRAND LOGO IMAGE ADJUSTMENTS */
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.brand-logo-img {
+  height: 100%; /* Spans perfectly within header boundaries */
+  width: auto; /* Maintains aspect ratio automatically */
+  object-fit: contain;
+  display: block;
+}
+
+/* ------------------------------------------------------------------------------------------------ */
+/* THE LEDGER BOX CONTAINER */
+.ledger-box {
+  background-color: #171a26;
+  border: none;
+  border-radius: 12px;
+  padding: 24px; /* Internal cushion for all inner components */
+  margin-top: 32px;
+}
+
+.ledger-header h3 {
+  margin: 0 0 20px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* FLOATING HEADER BENCH ROW CONTAINER */
+.table-header-bench {
+  background-color: #0a0a12;
+  border-radius: 8px; /* Smooth standalone rounded frame corners */
+  display: flex;
+  align-items: center;
+  padding: 7px 0;
+  margin-bottom: 8px; /* Creates a margin gap before data rows begin */
+}
+
+/* TABLE DATA CONTAINER GRID */
+.table-body-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+/* INDIVIDUAL DATA ROWS */
+.table-row-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  position: relative;
+  transition: background-color 0.15s ease;
+}
+
+/* INTERACTIVE DYNAMIC BACKGROUND FILL WHEN BALANCES ARE CHECKED */
+.table-row-item.row-checked {
+  background-color: rgb(18 29 58);
+}
+
+/* LINE SEPARATORS THAT DO NOT TOUCH EDGES */
+.table-row-item::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 12px;
+  right: 12px;
+  height: 1px;
+  background-color: #1d2d44;
+}
+
+/* Remove line for last list entry */
+.table-row-item:last-child::after {
+  display: none;
+}
+
+/* FLEX GRID COLUMNS LAYOUT CONFIGURATION */
+.col-cb {
+  width: 5%;
+  display: flex;
+  justify-content: center;
+}
+.col-as {
+  width: 20%;
+  display: flex;
+  flex-direction: column;
+  padding-left: 8px;
+}
+.col-hl {
+  width: 20%;
+  text-align: right;
+}
+.col-val {
+  width: 15%;
+  text-align: right;
+  font-weight: 500;
+  color: #ffffff;
+}
+.col-st {
+  width: 13%;
+  text-align: right;
+}
+.col-lt {
+  width: 13%;
+  text-align: right;
+}
+.col-sell {
+  width: 14%;
+  text-align: right;
+  padding-right: 16px;
+}
+
+/* FIXED TYPOGRAPHY ADJUSTMENTS */
+.bench-th {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.bench-th.text-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.sub-th {
+  font-size: 11px;
+  color: #a9afc5;
+  text-transform: none;
+  /* margin-top: 2px;*/
+}
+
+/* BRAND CRYPTO ROW METADATA FORMATS */
+.asset-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.crypto-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.coin-sym {
+  font-weight: 600;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.coin-subtitle {
+  font-size: 12px;
+  color: #a9afc5;
+}
+
+.primary-text {
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.secondary-text {
+  font-size: 12px;
+  color: #a9afc5;
+}
+
+/* BRAND BLUE VIEW ALL LINK CONTROLS */
+.pagination-pane {
+  display: flex;
+}
+
+.expand-link {
+  background: none;
+  border: none;
+  color: #3b82f6; /* Vibrant brand blue color */
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: none;
+}
+
+.expand-link:hover {
+  text-decoration: underline;
+}
+
+.styled-checkbox {
+  appearance: none;
+  -webkit-appearance: none; /* For Safari/Chrome compatibility */
+
+  width: 14px;
+  height: 14px;
+  background-color: transparent;
+  border: 1px solid #475569; /* Muted gray border to match Figma */
+  border-radius: 3px;
+  cursor: pointer;
+
+  /* Flexbox positioning fixes the vertical centering issue in your table header */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  transition: all 0.15s ease-in-out;
+}
+
+/* Hover State */
+.styled-checkbox:hover {
+  border-color: #64748b;
+}
+
+/* Active / Checked State */
+.styled-checkbox:checked {
+  background-color: #0052fe; /* Vibrant blue fill from your setup */
+  border-color: #0052fe;
+}
+
+/* Custom Checkmark Icon (White SVG) when checked */
+.styled-checkbox:checked::after {
+  content: "";
+  width: 8px;
+  height: 5px;
+  border-left: 2px solid white;
+  border-bottom: 2px solid white;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+/* HORIZONTAL WINDOW BAR ONLY WRAPPING INTERNAL ELEMENT PANELS */
+.table-scroll-wrapper {
+  width: 100%;
+  overflow-x: auto; /* Provides responsive overflow behavior */
+  -webkit-overflow-scrolling: touch; /* Crisp scrolling motion tracking on mobile safari devices */
+  padding-bottom: 6px; /* Clearance channel so track bar doesn't overlay elements */
+}
+
+/* LOCK MINIMUM ACCORDION ROW FRAME LAYER GAP WIDTHS */
+.table-header-bench,
+.table-body-rows {
+  min-width: 850px; /* Safeguards absolute structure boundaries from collapsing */
+  width: 100%;
+}
+
+/* CUSTOM SLIM DESIGN RUNTIME SCROLLBAR */
+.table-scroll-wrapper::-webkit-scrollbar {
+  height: 5px; /* Low profile layout height */
+}
+
+.table-scroll-wrapper::-webkit-scrollbar-track {
+  background: #090d16; /* Hidden deep backing layout blend */
+  border-radius: 10px;
+}
+
+.table-scroll-wrapper::-webkit-scrollbar-thumb {
+  background: #1e293b; /* Subtle design aesthetic indicator slider tint */
+  border-radius: 10px;
+}
+
+.table-scroll-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #2563eb; /* Highlights brand blue color on direct item hover focus */
+}
+
+@media (max-width: 560px) {
+  .dashboard-layout {
+    margin: 10px auto;
+    padding: 0 20px;
+  }
+  .realised-footer {
+    font-size: 16px;
+  }
+  .highlight-val {
+    font-size: 16px;
+  }
+  .panel-card {
+    padding: 12px 16px;
+    border-radius: 8px;
+  }
+  .ledger-box {
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .figma-tooltip {
+    position: absolute;
+    top: 35px;
+    left: 140px;
+    width: 200px;
+  }
+  .app-header {
+    padding: 0 20px;
+  }
+  .cards-container {
+    gap: 12px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 899px) {
+  .realised-footer {
+    font-size: 15px;
+  }
+  .highlight-val {
+    font-size: 15px;
+  }
+  .dashboard-layout {
+    padding: 0 20px;
+  }
+  .app-header {
+    padding: 0 20px;
+  }
+  .panel-table th {
+    min-width: 50px;
+  }
+}
+
+@media (max-width: 400px) {
+  .figma-tooltip {
+    left: 120px;
+
+    padding: 7px 8px;
+  }
+  .disclaimer-content-pane ul {
+    padding: 0 10px;
+  }
+}
